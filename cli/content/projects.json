@@ -12,7 +12,7 @@
     "details": "An interactive terminal portfolio. BrowserPod boots a Linux VM in the browser via WebAssembly, then this CLI is written into its filesystem and run with node."
   },
   {
-    "name": "My Portfolio",
+    "name": "  My Portfolio",
     "summary": "Terminal-based portfolio using BrowserPod",
     "tech": "Node.js, JavaScript, BrowserPod",
     "details": "This is the interactive terminal-based portfolio you are interacting through now. The thing which separates this one from others is this is an actual working terminal. It is pretty cool tech, created by the awesome folks at Leaning Technologies. The way works is it through BrowserPod which boots a Linux VM in the browser via WebAssembly, then this CLI is written into its filesystem and run with node. You can check it out in-detail at browserpod.io"
