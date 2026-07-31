@@ -1,8 +1,8 @@
 import { BrowserPod } from "https://esm.sh/@leaningtech/browserpod@2.17.0";
 
 (async () => {
-  try {
-    const pod = await BrowserPod.boot({ apiKey: 'bp1_7c85b97a8e77737f4aa388775a5b137108df0d9de5a429d55dceb0728428270b'});
+    // Static site so key is harcoded in. It is domain-locked anyways so nice try
+    const pod = await BrowserPod.boot({ apiKey: 'bp1_23b6ead0f2bc501e41ca3ab9484d40044f9196c3127195ee137c61d6193fdce3'});
     const terminal = await pod.createDefaultTerminal(document.querySelector("#console"));
 
     await pod.createDirectory("/project");
@@ -20,7 +20,6 @@ import { BrowserPod } from "https://esm.sh/@leaningtech/browserpod@2.17.0";
     await pod.createDirectory("/project/src", { recursive: true });
     await pod.createDirectory("/project/content", { recursive: true });
 
-    // Keep these lists in sync with ./cli/src and ./cli/content.
     const sources = ["content.js", "views.js", "shell.js", "menus.js"];
     const content = ["profile.json", "about.json", "projects.json"];
 
