@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- Registers a service worker that injects COOP/COEP response headers.
+         BrowserPod needs SharedArrayBuffer, which requires cross-origin
+         isolation, and GitHub Pages cannot send custom headers. Must load
+         before script.js: this is a classic script so it runs during parsing,
+         while script.js is a deferred module. On the first visit it registers
+         and reloads once. Redundant but harmless under serve.py, which already
+         sends the headers. -->
+    <script src="./coi-serviceworker.js"></script>
+    <script src="./script.js" type="module"></script>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: black;
+            color: white;
+            font-size: clamp(8px, 1.15vw, 16px);
+        }
+
+        #layout {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+        }
+
+        #console-wrapper {
+            flex: 1;
+            height: 100%;
+            padding-right: 16px;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        #console {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            padding: 5px;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+    <body>
+        <div id="layout">
+            <div id="console-wrapper">
+                <div id="console"></div>
+            </div>
+        </div>
+    </body>
+</html>

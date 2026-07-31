@@ -1,0 +1,12 @@
+{
+  "name": "browserpod-cli",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "boxen": "^5.1.2",
+    "chalk": "^4.1.2",
+    "cli-table3": "^0.6.5",
+    "figlet": "^1.7.0",
+    "prompts": "^2.4.2"
+  }
+}
