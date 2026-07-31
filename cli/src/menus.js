@@ -19,7 +19,6 @@ async function select(message, choices, warn) {
     name: "value",
     message,
     hint: "↑↓ navigate · ↵ select",
-    // Shown in place of the hint while a disabled choice is highlighted.
     warn: warn || "- This option is disabled",
     choices,
     limit: choices.length,
