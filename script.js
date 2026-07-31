@@ -2,7 +2,7 @@ import { BrowserPod } from "https://esm.sh/@leaningtech/browserpod@2.17.0";
 
 (async () => {
     // Static site so key is harcoded in. It is domain-locked anyways so nice try
-    const pod = await BrowserPod.boot({ apiKey: 'bp1_23b6ead0f2bc501e41ca3ab9484d40044f9196c3127195ee137c61d6193fdce3'});
+    const pod = await BrowserPod.boot({ apiKey: 'bp1_3e4a215d1e68b6ab246c04cb672d0b0eab42fff3d74a35cef7d6d980512f3a7d'});
     const terminal = await pod.createDefaultTerminal(document.querySelector("#console"));
 
     await pod.createDirectory("/project");
