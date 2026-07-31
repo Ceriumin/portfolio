@@ -9,8 +9,9 @@
     ["GitHub", "github.com/ceriumin"]
   ],
   "stack": [
-    ["Languages", "TypeScript, C++, C, JavaScript, Java"],
-    ["Runtime", "Node.js, WebAssembly"],
-    ["Tools", "Vite, Docker, Git"]
+    ["Languages", "TypeScript, C++, C, JavaScript, Java, SQL"],
+    ["Databases", "SQLite, MySQL, Redis"],
+    ["Frameworks", "Node, Hono, React, Express, Svelte, SvelteKit, Astro"],
+    ["Tools", "Vite, Docker, Git, Cloudflare"]
   ]
 }
