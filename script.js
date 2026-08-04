@@ -32,6 +32,7 @@ import { BrowserPod } from "https://esm.sh/@leaningtech/browserpod@2.17.0";
     await writeFile(`content/${name}`, `./cli/content/${name}`);
   }
 
+  await pod.run("echo", ["Installing dependencies..."], { echo: false, terminal, cwd: "/project" });
   await pod.run("npm", ["install"], { echo: false, terminal, cwd: "/project" });
   await pod.run("node", ["index.js"], { echo: false, terminal, cwd: "/project" });
 })();
