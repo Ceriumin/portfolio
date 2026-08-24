@@ -7,32 +7,15 @@ import { BrowserPod } from "https://esm.sh/@leaningtech/browserpod@2.17.0";
 
   await pod.createDirectory("/project");
 
-  const writeFile = async (name, url) => {
-    const response = await fetch(url);
-    if (!response.ok) throw new Error(`${url} -> HTTP ${response.status}`);
+  // The CLI is pre-bundled (deps + content baked in, see cli/build.js) so
+  // boot only needs to write and run a single file — no npm install.
+  const response = await fetch("./cli/dist/bundle.js");
+  if (!response.ok) throw new Error(`bundle.js -> HTTP ${response.status}`);
+  const contents = await response.text();
 
-    const contents = await response.text();
-    const file = await pod.createFile(`/project/${name}`, "utf-8");
-    await file.write(contents);
-    await file.close();
-  };
+  const file = await pod.createFile("/project/bundle.js", "utf-8");
+  await file.write(contents);
+  await file.close();
 
-  await pod.createDirectory("/project/src", { recursive: true });
-  await pod.createDirectory("/project/content", { recursive: true });
-
-  const sources = ["content.js", "views.js", "shell.js", "menus.js"];
-  const content = ["profile.json", "about.json", "projects.json"];
-
-  await writeFile("index.js", "./cli/index.js");
-  await writeFile("package.json", "./cli/package.json");
-  for (const name of sources) {
-    await writeFile(`src/${name}`, `./cli/src/${name}`);
-  }
-  for (const name of content) {
-    await writeFile(`content/${name}`, `./cli/content/${name}`);
-  }
-
-  await pod.run("echo", ["Installing dependencies..."], { echo: false, terminal, cwd: "/project" });
-  await pod.run("npm", ["install"], { echo: false, terminal, cwd: "/project" });
-  await pod.run("node", ["index.js"], { echo: false, terminal, cwd: "/project" });
+  await pod.run("node", ["bundle.js"], { echo: false, terminal, cwd: "/project" });
 })();
