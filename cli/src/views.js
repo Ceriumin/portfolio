@@ -16,11 +16,12 @@ const C = {
   star: (s) => chalk.yellow(s),
 };
 
-const MAX_WIDTH = 88;
 const PAD = "  ";
 
+// Fill the terminal: content tracks the real column count, no fixed cap, so it
+// spans the full width of the page.
 function cols() {
-  return Math.min(process.stdout.columns || 80, MAX_WIDTH);
+  return process.stdout.columns || 80;
 }
 
 // A compact ASCII wordmark for the home screen. Prefers small fonts and falls
