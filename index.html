@@ -32,25 +32,42 @@
             padding: 0;
             width: 100%;
             height: 100%;
-            background-color: black;
-            color: white;
+            background-color: #000;
+            color: #e8e8e8;
             font-size: clamp(8px, 1.15vw, 16px);
+            overflow: hidden;
+        }
+
+        /* A quiet vignette: a faint lift at the centre falling to pure black at
+           the edges, so the terminal feels like it's glowing in the dark. */
+        body {
+            background:
+                radial-gradient(120% 90% at 50% 42%, #0d0d0f 0%, #050506 46%, #000 100%);
+        }
+
+        /* A slow, barely-there pulse on the whole surface — more felt than seen. */
+        @keyframes breathe {
+            0%, 100% { opacity: 1; }
+            50%      { opacity: 0.985; }
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            #layout { animation: breathe 7s ease-in-out infinite; }
         }
 
         #layout {
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            inset: 0;
             display: flex;
+            justify-content: center;
         }
 
         #console-wrapper {
             flex: 1;
             height: 100%;
-            padding-right: 16px;
+            max-width: 1180px;
             box-sizing: border-box;
+            padding: clamp(8px, 2.2vw, 40px);
             overflow: hidden;
         }
 
@@ -58,9 +75,24 @@
             width: 100%;
             height: 100%;
             overflow: hidden;
-            padding: 5px;
             box-sizing: border-box;
         }
+
+        ::selection {
+            background: rgba(80, 200, 220, 0.28);
+        }
+
+        /* Thin, unobtrusive scrollbars to match the restrained palette. */
+        * {
+            scrollbar-width: thin;
+            scrollbar-color: #222 transparent;
+        }
+        *::-webkit-scrollbar { width: 8px; height: 8px; }
+        *::-webkit-scrollbar-thumb {
+            background: #1c1c1e;
+            border-radius: 8px;
+        }
+        *::-webkit-scrollbar-track { background: transparent; }
     </style>
 </head>
     <body>

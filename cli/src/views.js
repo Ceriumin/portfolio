@@ -1,28 +1,46 @@
 const chalk = require("chalk");
 const figlet = require("figlet");
-const boxen = require("boxen");
 const Table = require("cli-table3");
 const { PROFILE, ABOUT } = require("./content");
 
-const ACCENT = "cyan";
+// A restrained palette: one cool accent, soft phosphor white for text, and two
+// weights of gray for everything secondary. Kept in one place so the whole UI
+// reads as a single, quiet, deliberate surface.
+const C = {
+  accent: (s) => chalk.cyan(s),
+  accentDim: (s) => chalk.cyan.dim(s),
+  title: (s) => chalk.bold.white(s),
+  text: (s) => chalk.white(s),
+  dim: (s) => chalk.gray(s),
+  faint: (s) => chalk.gray.dim(s),
+  star: (s) => chalk.yellow(s),
+};
 
-function fitBanner(name, fonts = ["ANSI Shadow", "Standard", "Small", "Mini"]) {
-  const cols = process.stdout.columns || 80;
+const MAX_WIDTH = 88;
+const PAD = "  ";
+
+function cols() {
+  return Math.min(process.stdout.columns || 80, MAX_WIDTH);
+}
+
+// A compact ASCII wordmark for the home screen. Prefers small fonts and falls
+// back to bold text if even those don't fit.
+function fitBanner(name, fonts = ["Small", "Mini"]) {
+  const width = process.stdout.columns || 80;
 
   for (const font of fonts) {
     const art = figlet.textSync(name, { font });
-    const width = Math.max(...art.split("\n").map((line) => line.length));
-    if (width <= cols - 2) return art.replace(/\s+$/, "");
+    const w = Math.max(...art.split("\n").map((line) => line.length));
+    if (w <= width - 2) return art.replace(/\s+$/, "");
   }
 
   return chalk.bold(name);
 }
 
-// Wrap plain text to a width. boxen grows to fit its content instead of
-// wrapping it, so long prose has to be broken up before it goes in a box.
+// Wrap plain text to a width, one paragraph per blank-line-separated block.
 function wrapText(body, width) {
   return body
-    .split(/\n{2,}/) // blank line = new paragraph
+    .split(/\n{2,}/)
     .map((para) => {
       const lines = [];
       let line = "";
@@ -42,22 +60,24 @@ function wrapText(body, width) {
     .join("\n\n");
 }
 
-const boxStyle = (title) => ({
-  title,
-  padding: 1,
-  margin: { top: 0, bottom: 0, left: 2, right: 0 },
-  borderStyle: "round",
-  borderColor: "gray",
-});
+// Prefix every line of a block with a fixed indent.
+function indent(text, pad = PAD) {
+  return text
+    .split("\n")
+    .map((line) => pad + line)
+    .join("\n");
+}
 
+// Aligned key/value rows, no borders — the closest thing to plain terminal
+// output cli-table3 will give us.
 function table(rows) {
   const t = new Table({
-    chars: { top: "", "top-mid": "", "top-left": "", "top-right": "", bottom: "", "bottom-mid": "", "bottom-left": "", "bottom-right": "", left: "", "left-mid": "", mid: "", "mid-mid": "", right: "", "right-mid": "", middle: "  " },
+    chars: { top: "", "top-mid": "", "top-left": "", "top-right": "", bottom: "", "bottom-mid": "", "bottom-left": "", "bottom-right": "", left: "", "left-mid": "", mid: "", "mid-mid": "", right: "", "right-mid": "", middle: "   " },
     style: { "padding-left": 0, "padding-right": 0 },
   });
 
   for (const [label, value] of rows) {
-    t.push([chalk.gray(label), chalk.white(value)]);
+    t.push([C.faint(label), C.text(value)]);
   }
 
   return t.toString();
@@ -68,68 +88,84 @@ function clearScreen() {
 }
 
 function rule() {
-  const width = Math.min(process.stdout.columns || 80, 92) - 4;
-  return chalk.gray("   " + "─".repeat(Math.max(width, 10)));
+  const width = cols() - PAD.length;
+  return C.faint(PAD + "─".repeat(Math.max(width, 10)));
 }
 
-function renderHeader() {
+// A minimal, terminal-style section header: a path prompt and a rule.
+//   ~/projects
+//   ──────────
+function renderSectionBanner(title) {
+  console.log(PAD + C.faint("~/") + C.accent(title.toLowerCase()));
+  console.log(rule());
+}
+
+// A quiet sub-label within a screen.
+function subheading(label) {
+  console.log(PAD + C.faint(label));
+  console.log();
+}
+
+// The home screen: a compact wordmark, tagline, and the profile table.
+function renderHome() {
   clearScreen();
   console.log();
-  console.log(chalk[ACCENT](fitBanner(PROFILE.name)));
+  console.log(indent(C.accentDim(fitBanner(PROFILE.name))));
   console.log();
-  console.log(chalk.white(`   ${PROFILE.tagline}`));
+  console.log(PAD + C.dim(PROFILE.tagline));
   console.log(rule());
   console.log();
-}
-
-function renderAbout() {
-  console.log(boxen(table(PROFILE.about), boxStyle("about")));
-}
-
-function renderDescription() {
-  // Box chrome eats columns: 2 margin + 2 border + 2 padding, plus slack.
-  const width = Math.max((process.stdout.columns || 80) - 12, 30);
-  console.log(boxen(chalk.white(wrapText(ABOUT, width)), boxStyle("about me")));
-}
-
-// A smaller ASCII banner for section screens, subordinate to the name banner.
-function renderSectionBanner(title) {
-  console.log(chalk[ACCENT](fitBanner(title, ["Small", "Mini"])));
-}
-
-function renderStack() {
-  console.log(boxen(table(PROFILE.stack), boxStyle("stack")));
-}
-
-// The home screen: banner, tagline, about, and one extra info box.
-function renderHome() {
-  renderHeader();
-  renderAbout();
+  console.log(indent(table(PROFILE.about)));
   console.log();
+}
+
+// About: the prose, then the stack.
+function renderAbout() {
+  clearScreen();
+  console.log();
+  renderSectionBanner("about");
+  console.log();
+
+  const width = Math.max(cols() - PAD.length * 2, 30);
+  console.log(indent(C.text(wrapText(ABOUT, width))));
+  console.log();
+  subheading("stack");
+  console.log(indent(table(PROFILE.stack)));
 }
 
 function renderProject(project, position, total) {
-  const body = [
-    chalk.white(project.summary),
-    "",
-    table([
-      ["Tech", project.tech],
-    ]),
-    "",
-    chalk.gray(project.details),
-  ].join("\n");
+  const width = Math.max(cols() - PAD.length * 2, 30);
+  const mark = project.featured ? C.star("★ ") : "";
 
-  console.log(boxen(body, boxStyle(`${project.name}  (${position}/${total})`)));
+  console.log();
+  console.log(
+    PAD + mark + C.title(project.name) + "   " + C.faint(`${position}/${total}`)
+  );
+  console.log(PAD + C.dim(project.summary));
+  if (project.status) console.log(PAD + C.faint(project.status));
+  console.log(rule());
+  console.log();
+
+  console.log(indent(C.text(wrapText(project.overview, width))));
+  console.log();
+
+  console.log(PAD + C.faint("tech") + "   " + C.text(project.tech));
+  if (project.link) console.log(PAD + C.faint("link") + "   " + C.accent(project.link));
+  console.log();
 }
 
 module.exports = {
+  C,
+  PAD,
+  cols,
+  wrapText,
+  indent,
+  rule,
+  table,
+  subheading,
   renderHome,
-  renderHeader,
   renderAbout,
-  renderStack,
   renderProject,
-  renderDescription,
   renderSectionBanner,
   clearScreen,
-  ACCENT,
 };
