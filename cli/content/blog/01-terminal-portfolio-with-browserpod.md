@@ -113,8 +113,7 @@ the VM; it writes exactly one file and runs `node bundle.js`. The VM boot domina
 the app itself starts the instant Node is up. Although if you so wish you can run `npm install`
 and `npm run build` in the VM.
 
-Building onto this, in one of my projects I mention BrowserCode. I helped build the foundations of it, and it has slightly become vibe-coded slop after I stopped working on it but
-it is still awesome nevertheless. It pushes the limits of what you can do with BrowserPod, all in one big web application. This includes:
+Building onto this, in one of my projects I mention BrowserCode. It pushes the limits of what you can do with BrowserPod, all in one big web application. This includes:
 
 - Spinning up agent CLIs such as Codex and Claude Code, all which can interact with the filesystem. 
 - Launchng node based frameworks, such as React, Svelte etc
