@@ -12,7 +12,7 @@ const config = mode === "blog"
     }
   : {
       source: "books.json",
-      title: " MY BOOKS ",
+      title: " MY BOOKS · COUNTING FROM 2026 ",
       listHeading: "READING LIST",
       detailHeading: "REVIEW",
       empty: ["No books are listed yet.", "Add books to books.json", "to populate this panel."],

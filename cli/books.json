@@ -1,37 +1,23 @@
 [
   {
-    "title": "[Placeholder] The Hobbit",
-    "author": "J. R. R. Tolkien",
-    "dateRead": "Not recorded",
-    "rating": "4/5 (placeholder)",
-    "review": "Placeholder review — replace this with your thoughts on the journey, characters, and writing."
+    "title": "The Great Gatsby",
+    "author": "F. Scott Fitzgerald",
+    "dateRead": "29th August 2026",
+    "rating": "3.9/5",
+    "review": "Review coming soon"
   },
   {
-    "title": "[Placeholder] Dune",
-    "author": "Frank Herbert",
-    "dateRead": "Not recorded",
-    "rating": "4/5 (placeholder)",
-    "review": "Placeholder review — add what you thought of the world-building, themes, and story."
+    "title": "Wool",
+    "author": "Hugh Howey",
+    "dateRead": "29th September 2026",
+    "rating": "4.5/5",
+    "review": "Review coming soon"
   },
   {
-    "title": "[Placeholder] 1984",
-    "author": "George Orwell",
-    "dateRead": "Not recorded",
-    "rating": "4/5 (placeholder)",
-    "review": "Placeholder review — replace this with your own response to the novel."
-  },
-  {
-    "title": "[Placeholder] The Left Hand of Darkness",
-    "author": "Ursula K. Le Guin",
-    "dateRead": "Not recorded",
-    "rating": "5/5 (placeholder)",
-    "review": "Placeholder review — add your thoughts on the characters, setting, and ideas."
-  },
-  {
-    "title": "[Placeholder] The Pragmatic Programmer",
-    "author": "David Thomas and Andrew Hunt",
-    "dateRead": "Not recorded",
-    "rating": "5/5 (placeholder)",
-    "review": "Placeholder review — replace this with your own takeaways from the book."
+    "title": "Shift",
+    "author": "Hugh Howey",
+    "dateRead": "Currently Reading",
+    "rating": "N/A",
+    "review": "Review coming soon"
   }
 ]
