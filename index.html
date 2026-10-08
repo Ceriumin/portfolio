@@ -4,19 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Gracjan — Software Developer</title>
-    <meta name="description" content="The terminal portfolio of Gracjan, a software developer in Leeds working on WebAssembly tooling at Leaning Technologies. Runs a real Linux VM in your browser.">
-    <meta name="author" content="Gracjan">
+    <title>Blank workspace</title>
+    <meta name="description" content="A blank BrowserPod workspace.">
 
-    <meta name="theme-color" content="#000000">
-    <meta name="color-scheme" content="dark">
-
-    <link rel="icon" href="./assets/favicon.png" type="image/png">
-
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Gracjan — Software Developer">
-    <meta property="og:description" content="A terminal portfolio running a real Linux VM in your browser.">
-    <meta name="twitter:card" content="summary">
     <!-- Registers a service worker that injects COOP/COEP response headers.
          BrowserPod needs SharedArrayBuffer, which requires cross-origin
          isolation, and GitHub Pages cannot send custom headers. Must load
@@ -33,26 +23,9 @@
             width: 100%;
             height: 100%;
             background-color: #000;
-            color: #e8e8e8;
+            color: #fff;
             font-size: clamp(8px, 1.15vw, 16px);
             overflow: hidden;
-        }
-
-        /* A quiet vignette: a faint lift at the centre falling to pure black at
-           the edges, so the terminal feels like it's glowing in the dark. */
-        body {
-            background:
-                radial-gradient(120% 90% at 50% 42%, #0d0d0f 0%, #050506 46%, #000 100%);
-        }
-
-        /* A slow, barely-there pulse on the whole surface — more felt than seen. */
-        @keyframes breathe {
-            0%, 100% { opacity: 1; }
-            50%      { opacity: 0.985; }
-        }
-
-        @media (prefers-reduced-motion: no-preference) {
-            #layout { animation: breathe 7s ease-in-out infinite; }
         }
 
         #layout {
@@ -75,23 +48,21 @@
             height: 100%;
             overflow: hidden;
             box-sizing: border-box;
+            font-family: "Courier New", "Lucida Console", monospace;
+            color: #fff;
         }
 
-        ::selection {
-            background: rgba(80, 200, 220, 0.28);
+        #console * {
+            font-family: "Courier New", "Lucida Console", monospace !important;
         }
 
-        /* Thin, unobtrusive scrollbars to match the restrained palette. */
         * {
             scrollbar-width: thin;
-            scrollbar-color: #222 transparent;
+            scrollbar-color: #333 #000;
         }
         *::-webkit-scrollbar { width: 8px; height: 8px; }
-        *::-webkit-scrollbar-thumb {
-            background: #1c1c1e;
-            border-radius: 8px;
-        }
-        *::-webkit-scrollbar-track { background: transparent; }
+        *::-webkit-scrollbar-thumb { background: #333; }
+        *::-webkit-scrollbar-track { background: #000; }
     </style>
 </head>
     <body>
