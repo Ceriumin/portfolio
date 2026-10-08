@@ -76,9 +76,6 @@ books() {
   node /project/books-tui.js
 }
 
-blog() {
-  node /project/blog-tui.js
-}
 `;
 
 function configureShell() {
