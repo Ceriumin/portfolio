@@ -36,6 +36,7 @@
         }
 
         #console-wrapper {
+            position: relative;
             flex: 1;
             height: 100%;
             box-sizing: border-box;
@@ -50,6 +51,31 @@
             box-sizing: border-box;
             font-family: "Courier New", "Lucida Console", monospace;
             color: #fff;
+        }
+
+        #boot-status {
+            position: absolute;
+            z-index: 2;
+            top: clamp(8px, 2.2vw, 40px);
+            left: clamp(8px, 2.2vw, 40px);
+            margin: 0;
+            padding: 4px 8px;
+            background: #000;
+            color: #b8b8b8;
+            font-family: "Courier New", "Lucida Console", monospace;
+            white-space: pre-wrap;
+        }
+
+        #boot-status .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
         }
 
         #console * {
@@ -69,6 +95,10 @@
         <div id="layout">
             <div id="console-wrapper">
                 <div id="console"></div>
+                <p id="boot-status" role="status" aria-live="polite" aria-label="Loading portfolio">
+                    <span id="boot-spinner" aria-hidden="true">[-]</span>
+                    <span class="sr-only">Loading portfolio</span>
+                </p>
             </div>
         </div>
     </body>
