@@ -11,6 +11,6 @@ The `books` and `blog` commands have separate entry points for the keyboard-driv
 - The books interface is in `books-tui.js`; its title notes that the reading count starts in 2026.
 - The blog entry point is in `blog-tui.js` and opens the blog view.
 
-Add a terminal menu by adding a function to `shellConfig` and listing it in `help()`. For another list-and-detail section, add a data file and configure a mode in `books-tui.js`.
+Add a terminal menu by adding a function to `shellConfig` and listing it in `help()`. For another list-and-detail section, add a data file and copy the standalone TUI logic into its own entry point.
 
 Rebuild the app bundle with `npm run build`.

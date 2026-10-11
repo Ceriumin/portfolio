@@ -1,23 +1,13 @@
 const fs = require("fs");
 const path = require("path");
 
-const mode = process.argv[2] === "blog" ? "blog" : "books";
-const config = mode === "blog"
-  ? {
-      source: "blog.json",
-      title: " MY BLOG ",
-      listHeading: "POSTS",
-      detailHeading: "ARTICLE",
-      empty: ["No posts are listed yet.", "Add posts to blog.json", "to populate this panel."],
-    }
-  : {
-      source: "books.json",
-      title: " MY BOOKS · COUNTING FROM 2026 ",
-      listHeading: "READING LIST",
-      detailHeading: "REVIEW",
-      empty: ["No books are listed yet.", "Add books to books.json", "to populate this panel."],
-    };
-const source = path.join(__dirname, config.source);
+const config = {
+  title: " MY BOOKS · COUNTING FROM 2026 ",
+  listHeading: "READING LIST",
+  detailHeading: "REVIEW",
+  empty: ["No books are listed yet.", "Add books to books.json", "to populate this panel."],
+};
+const source = path.join(__dirname, "books.json");
 let books;
 
 try {
@@ -73,23 +63,15 @@ function render() {
   const visibleBooks = books.slice(start, start + bodyRows);
   const chosen = books[selected];
   const detailLines = chosen
-    ? mode === "blog"
-      ? [
-          ...wrap(chosen.title, detailWidth),
-          "",
-          ...wrap(`Published: ${chosen.date || "Not published"}`, detailWidth),
-          "",
-          ...wrap(chosen.body || "Post coming soon.", detailWidth),
-        ]
-      : [
-        ...wrap(chosen.title, detailWidth),
-        ...(chosen.author ? ["", ...wrap(`by ${chosen.author}`, detailWidth)] : []),
-        "",
-        ...wrap(`Date read: ${chosen.dateRead || "Not recorded"}`, detailWidth),
-        ...(chosen.rating ? ["", `Rating: ${chosen.rating}`] : []),
-        "",
-        ...wrap(chosen.review || "Review coming soon.", detailWidth),
-      ]
+    ? [
+      ...wrap(chosen.title, detailWidth),
+      ...(chosen.author ? ["", ...wrap(`by ${chosen.author}`, detailWidth)] : []),
+      "",
+      ...wrap(`Date read: ${chosen.dateRead || "Not recorded"}`, detailWidth),
+      ...(chosen.rating ? ["", `Rating: ${chosen.rating}`] : []),
+      "",
+      ...wrap(chosen.review || "Review coming soon.", detailWidth),
+    ]
     : config.empty;
 
   for (let row = 0; row < bodyRows; row += 1) {
@@ -126,14 +108,11 @@ function onInput(key) {
 }
 
 if (!stdin.isTTY || typeof stdin.setRawMode !== "function") {
-  process.stdout.write(`${mode === "blog" ? "Blog posts" : "Book reviews"}\n-------------\n`);
+  process.stdout.write("Book reviews\n-------------\n");
   if (books.length) {
     for (const entry of books) {
-      const metadata = mode === "blog"
-        ? entry.date || "Not published"
-        : [entry.author, entry.dateRead || "Not recorded", entry.rating ? `Rating: ${entry.rating}` : ""].filter(Boolean).join(" · ");
-      const text = mode === "blog" ? entry.body : entry.review;
-      process.stdout.write(`\n${entry.title}${metadata ? ` — ${metadata}` : ""}\n${text || (mode === "blog" ? "Post coming soon." : "Review coming soon.")}\n`);
+      const metadata = [entry.author, entry.dateRead || "Not recorded", entry.rating ? `Rating: ${entry.rating}` : ""].filter(Boolean).join(" · ");
+      process.stdout.write(`\n${entry.title}${metadata ? ` — ${metadata}` : ""}\n${entry.review || "Review coming soon."}\n`);
     }
   } else {
     process.stdout.write(`${config.empty.join(" ")}\n`);
