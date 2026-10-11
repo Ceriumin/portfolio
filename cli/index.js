@@ -42,7 +42,7 @@ help() {
 about() {
   cat <<'ABOUT'
 
-  Software Engineer with a Bachelor's degree in Computer Science.
+  Software Engineer with a Bachelor's degree in Computer Science. Worked at Leaning Technologies working on the Browserpod.io product ecosystem
 
   Currently working on Project Treble. Open to work opportunities and collaborations.
 
