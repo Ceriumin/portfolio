@@ -52,10 +52,8 @@ async function startPortfolioTerminal() {
   const appFiles = [
     ["bundle.js", "./cli/dist/bundle.js"],
     ["books-tui.js", "./cli/books-tui.js"],
-    ["blog-tui.js", "./cli/blog-tui.js"],
     ["simple-tui.js", "./cli/simple-tui.js"],
     ["books.json", "./cli/books.json"],
-    ["blog.json", "./cli/blog.json"],
   ];
   const appContents = await Promise.all(appFiles.map(async ([name, url]) => {
     const response = await fetch(new URL(url, document.baseURI));

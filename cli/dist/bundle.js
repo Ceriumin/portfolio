@@ -24,7 +24,6 @@ help() {
     '  tools      Tools I work with' \
     '  contact    Get in touch' \
     '  books      Books I have read' \
-    '  blog       Blog posts' \
     '  help       Show this command guide' \
     '' \
     'Regular UNIX commands work here too.'
@@ -65,10 +64,6 @@ CONTACT
 
 books() {
   node /project/books-tui.js
-}
-
-blog() {
-  node /project/blog-tui.js
 }
 
 `;function p(){i.writeFileSync(s.join(e,".bashrc"),l)}function u(){let t="bash",n=["--rcfile",s.join(e,".bashrc"),"-i"],r=c(t,n,{stdio:"inherit",cwd:e,env:{...process.env,TERM:"xterm-256color"}});r.once("error",o=>{process.stderr.write(`${t}: ${o.message}

@@ -34,7 +34,6 @@ help() {
     '  tools      Tools I work with' \
     '  contact    Get in touch' \
     '  books      Books I have read' \
-    '  blog       Blog posts' \
     '  help       Show this command guide' \
     '' \
     'Regular UNIX commands work here too.'
@@ -75,10 +74,6 @@ CONTACT
 
 books() {
   node /project/books-tui.js
-}
-
-blog() {
-  node /project/blog-tui.js
 }
 
 `;
