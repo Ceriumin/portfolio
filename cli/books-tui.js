@@ -9,5 +9,5 @@ runTui({
     book.dateRead || "Date not recorded",
     book.rating ? `Rating: ${book.rating}` : "",
   ].filter(Boolean).join(" · "),
-  bodyLabel: "review",
+  compact: true,
 });
