@@ -35,8 +35,22 @@
     "review": "Review coming soon"
   },
   {
+    "title": "The Magician's Nephew",
+    "author": "C. S. Lewis",
+    "dateRead": "Currently Reading",
+    "rating": "N/A",
+    "review": "Review coming soon"
+  },
+  {
     "title": "Atomic Habits",
     "author": "James Clear",
+    "dateRead": "Currently Reading",
+    "rating": "N/A",
+    "review": "Review coming soon"
+  },
+  {
+    "title": "Deep Work",
+    "author": "Cal Newport",
     "dateRead": "Currently Reading",
     "rating": "N/A",
     "review": "Review coming soon"
