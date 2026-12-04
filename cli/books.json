@@ -1,5 +1,19 @@
 [
   {
+    "title": "To Kill a Mockingbird",
+    "author": "Harper Lee",
+    "dateRead": "Unknown",
+    "rating": "5/5",
+    "review": "I don't have a review for this book, apart from the fact that it is incredible and that every person should read and reference this book within their lifetime, ideally now"
+  },
+  {
+    "title": "Animal Farm",
+    "author": "George Orwell",
+    "dateRead": "Unknown",
+    "rating": "N/A",
+    "review": "I don't have a review for this book, apart from the fact that it is incredible and that every person should read and reference this book within their lifetime, ideally now"
+  },
+  {
     "title": "1984",
     "author": "George Orwell",
     "dateRead": "25th January 2026",
@@ -49,7 +63,7 @@
     "review": "Review coming soon"
   },
   {
-    "title": "The Lion, The Witch and The Wardrobe",
+    "title": "The Lion, the Witch and the Wardrobe",
     "author": "C. S. Lewis",
     "dateRead": "Currently Reading",
     "rating": "N/A",
